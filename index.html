@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Common Ground · A Christmas Puzzle Pack</title>
-<meta name="description" content="Four little word puzzles for Christmas. Sixteen words, four groups: find the common ground.">
+<title>The Taylor Christmas Game</title>
+<meta name="description" content="Four word puzzles for the Taylors at Christmas. Sixteen words, four groups: find what they share.">
 <meta name="robots" content="noindex, nofollow">
-<meta property="og:title" content="Common Ground">
-<meta property="og:description" content="A Christmas puzzle pack. Sixteen words, four groups.">
+<meta property="og:title" content="The Taylor Christmas Game">
+<meta property="og:description" content="Sixteen words, four groups. Test copy.">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#f6f1e6">
@@ -39,7 +39,7 @@ button{font:inherit;color:inherit}
 /* ---------- masthead / contents ---------- */
 .mast{border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);padding:10px 0 18px;margin:8px 0 26px;text-align:center}
 .mast-top{display:flex;justify-content:space-between;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);padding-bottom:10px;border-bottom:1px solid var(--rule)}
-.mast h1{font-family:var(--serif);font-weight:600;font-size:clamp(46px, 14vw, 68px);line-height:.95;letter-spacing:-.025em;margin:20px 0 10px;font-variation-settings:"opsz" 144, "SOFT" 30}
+.mast h1{font-family:var(--serif);font-weight:600;font-size:clamp(40px, 12vw, 64px);line-height:.98;letter-spacing:-.025em;margin:20px 0 10px;font-variation-settings:"opsz" 144, "SOFT" 30}
 .mast h1 em{font-weight:400;font-style:italic}
 .mast p{margin:0;font-family:var(--serif);font-style:italic;font-size:17px;color:var(--ink-soft)}
 .preview-note{font-size:13px;background:var(--paper-deep);border:1px dashed var(--muted);border-radius:var(--r);padding:8px 12px;margin:0 0 18px;color:var(--ink-soft)}
@@ -59,9 +59,11 @@ button{font:inherit;color:inherit}
 .entry.locked{cursor:default}
 .entry.locked .e-title,.entry.locked .e-no{color:var(--muted)}
 .entry.locked .e-state{color:var(--muted);font-weight:500;text-transform:none;letter-spacing:0;font-size:13px}
-.home-foot{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px;gap:12px}
+.home-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;margin-top:18px;gap:12px}
 .linkbtn{all:unset;cursor:pointer;font-size:14px;font-weight:600;border-bottom:1.5px solid var(--ink);padding-bottom:1px}
 .linkbtn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.foot-links{display:inline-flex;gap:18px;flex:none}
+.dlg-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}
 .colophon{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--muted)}
 .all-done{font-family:var(--serif);font-style:italic;font-size:17px;margin:22px 0 0;text-align:center;color:var(--ink-soft)}
 
@@ -142,6 +144,8 @@ button{font:inherit;color:inherit}
 .history i{width:16px;height:16px;border-radius:3px;display:block}
 .res-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
 .pack-done{font-family:var(--serif);font-style:italic;font-size:17px;margin:0 0 16px}
+.tester{font-family:var(--serif);font-style:italic;font-size:16px;line-height:1.45;color:var(--ink-soft);margin:-8px 0 24px;text-align:center}
+.cryptic-note{margin-top:-6px}
 .encore-note{font-family:var(--serif);font-style:italic;font-size:19px;margin:24px 0 0;animation:up .8s ease both}
 
 /* ---------- dialog ---------- */
@@ -189,16 +193,17 @@ dialog p{margin:0 0 10px;line-height:1.5;font-size:15px}
 <div class="wrap">
   <main id="home">
     <header class="mast">
-      <div class="mast-top"><span>Christmas 2026</span><span>Four puzzles</span></div>
-      <h1>Common <em>Ground</em></h1>
+      <div class="mast-top"><span>Christmas Day 2026</span><span>Test copy</span></div>
+      <h1>The Taylor <em>Christmas</em> Game</h1>
       <p>Sixteen words. Four groups. Find what they share.</p>
     </header>
+    <p class="tester">This is the game we’re playing with everyone on Christmas Day, and you’re our official tester. Play it through on your own (no spoilers for the others!) and tell us if anything’s too easy, too hard or just plain odd.</p>
     <p id="previewNote" class="preview-note" hidden></p>
     <h2 class="section-label">In this pack</h2>
     <ol id="list" class="list"></ol>
-    <p id="allDone" class="all-done" hidden>All four puzzles done. Merry Christmas!</p>
+    <p id="allDone" class="all-done" hidden>All four done. Thanks for testing!</p>
     <div class="home-foot">
-      <button id="howBtn" class="linkbtn" type="button">How to play</button>
+      <span class="foot-links"><button id="howBtn" class="linkbtn" type="button">How to play</button><button id="resetBtn" class="linkbtn" type="button" hidden>Start again</button></span>
       <span class="colophon">Put together by Andy &amp; Izzy</span>
     </div>
   </main>
@@ -237,37 +242,38 @@ dialog p{margin:0 0 10px;line-height:1.5;font-size:15px}
   <form method="dialog"><button class="btn primary" type="submit">Got it</button></form>
 </dialog>
 
+<dialog id="resetDlg">
+  <h2>Start again?</h2>
+  <p>This clears your progress on all four puzzles on this device, so you can play from the beginning. It can’t be undone.</p>
+  <form method="dialog" class="dlg-actions">
+    <button class="btn" type="submit" value="cancel">Cancel</button>
+    <button id="resetGo" class="btn primary" type="button">Start again</button>
+  </form>
+</dialog>
+
 <div id="card" class="card-overlay" hidden role="dialog" aria-modal="true" aria-label="Message"></div>
 <canvas id="confetti" aria-hidden="true"></canvas>
 
 <script>
 /*@CRYPTO*/
-function cg_hash(str){
-  var h1=1779033703,h2=3144134277,h3=1013904242,h4=2773480762;
-  for(var i=0,k;i<str.length;i++){
-    k=str.charCodeAt(i);
-    h1=h2^Math.imul(h1^k,597399067);h2=h3^Math.imul(h2^k,2869860233);
-    h3=h4^Math.imul(h3^k,951274213);h4=h1^Math.imul(h4^k,2716044179);
-  }
-  h1=Math.imul(h3^(h1>>>18),597399067);h2=Math.imul(h4^(h2>>>22),2869860233);
-  h3=Math.imul(h1^(h3>>>17),951274213);h4=Math.imul(h2^(h4>>>19),2716044179);
-  h1^=(h2^h3^h4);h2^=h1;h3^=h1;h4^=h1;
-  return [h1>>>0,h2>>>0,h3>>>0,h4>>>0];
-}
-function cg_xor(bytes,key){
-  var s=cg_hash('cg:'+key),a=s[0],b=s[1],c=s[2],d=s[3];
-  function next(){a|=0;b|=0;c|=0;d|=0;var t=(a+b|0)+d|0;d=d+1|0;a=b^b>>>9;b=c+(c<<3)|0;c=(c<<21|c>>>11);c=c+t|0;return t>>>0;}
-  for(var i=0;i<15;i++)next();
-  var out=new Uint8Array(bytes.length);
-  for(var j=0;j<bytes.length;j++)out[j]=bytes[j]^(next()&255);
-  return out;
+// AES-GCM, key from PBKDF2-SHA256 of the link code. Blob = base64(salt[16] | iv[12] | ciphertext).
+async function cg_open(blob, token){
+  try{
+    const bin = atob(blob), raw = new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++) raw[i] = bin.charCodeAt(i);
+    const salt = raw.slice(0,16), iv = raw.slice(16,28), ct = raw.slice(28);
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(token), 'PBKDF2', false, ['deriveKey']);
+    const key = await crypto.subtle.deriveKey({ name:'PBKDF2', salt, iterations:150000, hash:'SHA-256' }, base, { name:'AES-GCM', length:256 }, false, ['decrypt']);
+    const obj = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name:'AES-GCM', iv }, key, ct)));
+    return obj && obj.v === 2 ? obj : null;
+  }catch(e){ return null; }
 }
 /*@END*/
 
 const PUBLIC = /*@PUBLIC*/[{"id":"n1","title":"Deck the Halls","sub":"A festive warm-up","groups":[{"label":"Santa's reindeer","level":1,"words":["COMET","CUPID","VIXEN","DANCER"]},{"label":"Found in a Christmas cracker","level":2,"words":["HAT","JOKE","SNAP","TOY"]},{"label":"___ pudding","level":3,"words":["BLACK","RICE","YORKSHIRE","SUMMER"]},{"label":"Card games","level":4,"words":["RUMMY","PATIENCE","CHEAT","BRAG"]}]},{"id":"n2","title":"Over Land and Sea","sub":"Around the British Isles","groups":[{"label":"Cheeses named after places","level":1,"words":["CHEDDAR","STILTON","WENSLEYDALE","CAERPHILLY"]},{"label":"British rivers","level":2,"words":["SEVERN","MERSEY","TRENT","AVON"]},{"label":"Scottish islands","level":3,"words":["MULL","RUM","MUCK","ARRAN"]},{"label":"Shipping forecast areas","level":4,"words":["DOGGER","FASTNET","LUNDY","VIKING"]}]},{"id":"n3","title":"Mind the Gap","sub":"Thoroughly British","groups":[{"label":"Biscuits","level":1,"words":["BOURBON","GARIBALDI","DIGESTIVE","HOBNOB"]},{"label":"Carry On films","level":2,"words":["CAMPING","NURSE","MATRON","CLEO"]},{"label":"London Underground lines","level":3,"words":["VICTORIA","JUBILEE","CENTRAL","BAKERLOO"]},{"label":"Monopoly squares","level":4,"words":["MAYFAIR","STRAND","WHITEHALL","PICCADILLY"]}]},{"id":"n4","title":"Odds & Ends","sub":"The finale","groups":[{"label":"___ sauce","level":1,"words":["MINT","BREAD","BROWN","APPLE"]},{"label":"Hats","level":2,"words":["TRILBY","FEDORA","BOWLER","BOATER"]},{"label":"Shakespeare characters","level":3,"words":["HAMLET","PUCK","PORTIA","OTHELLO"]},{"label":"Cricket fielding positions","level":4,"words":["SLIP","GULLY","POINT","COVER"]}]}]/*@END*/;
-const SEALED = /*@SEALED*/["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"]/*@END*/;
+const SEALED = /*@SEALED*/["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"]/*@END*/;
 
-(() => {
+(async () => {
 'use strict';
 
 const MAX_MISTAKES = 4;
@@ -281,21 +287,17 @@ const store = {
 };
 
 /* ---------- link handling ---------- */
-function unseal(blob, key){
-  try{
-    const bin = atob(blob), bytes = new Uint8Array(bin.length);
-    for(let i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
-    const obj = JSON.parse(new TextDecoder().decode(cg_xor(bytes, key)));
-    return obj && obj.v === 1 ? obj : null;
-  }catch(e){ return null; }
+async function tryKey(k){
+  if(!k || !/^[a-z0-9]{8,64}$/.test(k) || !(window.crypto && crypto.subtle)) return null;
+  for(const b of SEALED){ const o = await cg_open(b, k); if(o) return o; }
+  return null;
 }
-function tryKey(k){ for(const b of SEALED){ const o = unseal(b, k); if(o) return o; } return null; }
 
 const DEVICE_SLOT = 'cg.device';
 let mode = 'public', extra = null;
 const urlKey = new URLSearchParams(location.hash.replace(/^#/, '')).get('k');
 if(urlKey){
-  const o = tryKey(urlKey);
+  const o = await tryKey(urlKey);
   if(o){
     extra = o;
     mode = o.m === 'b' ? 'preview' : 'personal';
@@ -307,9 +309,13 @@ if(urlKey){
 }
 if(!extra){
   const k = store.get(DEVICE_SLOT);
-  const o = k ? tryKey(k) : null;
+  const o = k ? await tryKey(k) : null;
   if(o && o.m === 'a'){ extra = o; mode = 'personal'; }
 }
+// Which ending: fixed by the personal link; switchable in preview.
+let ending = extra ? extra.ending : null;
+if(mode === 'preview'){ try { ending = sessionStorage.getItem('cg.preview.ending') || 'full'; } catch(e){ ending = 'full'; } }
+const END = () => extra.encore[ending];
 
 const puzzles = PUBLIC.slice(0,3).concat([extra ? extra.puzzle : PUBLIC[3]]);
 const isSpecial = pz => !!extra && pz === extra.puzzle;
@@ -387,6 +393,7 @@ function renderHome(){
     li.append(b); list.append(li);
   });
   $('allDone').hidden = doneCount !== puzzles.length;
+  $('resetBtn').hidden = !Object.keys(DB.p).length;
 }
 function showHome(){
   if(cur) cur.gone = true;
@@ -436,7 +443,7 @@ function renderRows(animLast){
     const g = pz.groups[gi];
     return rowEl(g.label, g.words.map(nice).join(', '), g.level, animLast === 'group' && k === st.solved.length-1);
   });
-  if(isSpecial(pz) && st.encore >= 2) els.push(rowEl(extra.encore.label, extra.encore.rowWords, 5, animLast === 'encore'));
+  if(isSpecial(pz) && st.encore >= 2) els.push(rowEl(END().label, END().rowWords, 5, animLast === 'encore'));
   rows.replaceChildren(...els);
 }
 function renderGrid(){
@@ -612,14 +619,15 @@ function renderResult(anim){
   const hist = document.createElement('div'); hist.className = 'history'; hist.setAttribute('aria-hidden', 'true');
   st.guesses.forEach(g => { const row = document.createElement('div'); g.forEach(gi => { const i = document.createElement('i'); i.className = 'l' + levelOf(me.pz, gi); row.append(i); }); hist.append(row); });
   r.append(k, h, meta, hist);
-  if(last){ const p = document.createElement('p'); p.className = 'pack-done'; p.textContent = 'That’s the whole pack. Merry Christmas!'; r.append(p); }
+  if(last){ const p = document.createElement('p'); p.className = 'pack-done'; p.textContent = 'That’s the whole pack. Thanks for testing!'; r.append(p); }
+  if(isSpecial(me.pz) && st.encore >= 2 && ending === 'cryptic' && END().note){ const p = document.createElement('p'); p.className = 'pack-done cryptic-note'; p.textContent = END().note; r.append(p); }
   const acts = document.createElement('div'); acts.className = 'res-actions';
   if(!last){
     const nb = document.createElement('button'); nb.className = 'btn primary'; nb.type = 'button'; nb.textContent = 'Next puzzle';
     nb.addEventListener('click', () => openPuzzle(me.i + 1, false));
     acts.append(nb);
   }
-  if(isSpecial(me.pz) && st.encore >= 2){
+  if(isSpecial(me.pz) && st.encore >= 2 && ending === 'full'){
     const mb = document.createElement('button'); mb.className = 'btn primary'; mb.type = 'button'; mb.textContent = 'See the message again';
     mb.addEventListener('click', () => showCard());
     acts.append(mb);
@@ -649,17 +657,16 @@ function startEncore(delay){
   })();
 }
 function renderEncore(anim){
-  const me = cur, e = extra.encore;
+  const me = cur, e = extra.encore, t5 = END();
   me.encoreMode = true; me.esel = [];
   $('result').hidden = true;
   $('board').classList.add('encore');
   $('pSub').textContent = e.prompt;
   const g = $('grid');
-  const els = e.tiles.map((t, k) => {
+  const els = t5.tiles.map((t, k) => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'tile'; b.dataset.k = k;
-    const sm = document.createElement('small'); sm.textContent = t[0];
-    const sp = document.createElement('span'); sp.textContent = t[1];
-    b.append(sm, sp);
+    if(t[0]){ const sm = document.createElement('small'); sm.textContent = t[0]; b.append(sm); }
+    const sp = document.createElement('span'); sp.textContent = t[1]; b.append(sp);
     b.setAttribute('aria-pressed', 'false');
     b.addEventListener('click', () => {
       if(me.busy) return;
@@ -694,6 +701,14 @@ async function submitEncore(){
   me.encoreMode = false;
   $('grid').hidden = true; $('controls').hidden = true;
   renderRows('encore');
+  if(ending === 'cryptic'){
+    await wait(1400); if(me.gone) return;
+    me.busy = false;
+    $('board').classList.remove('encore');
+    $('pSub').textContent = 'Find four groups of four.';
+    renderResult(true);
+    return;
+  }
   await wait(2600);
   if(me.gone) return;
   me.busy = false;
@@ -785,6 +800,14 @@ $('clearBtn').addEventListener('click', () => {
   cur.st.sel = []; save(); renderGrid(); renderControls();
 });
 $('submitBtn').addEventListener('click', submit);
+$('resetBtn').addEventListener('click', () => { const d = $('resetDlg'); if(d.showModal) d.showModal(); else if(window.confirm) { if(confirm('Start again? This clears your progress.')) resetAll(); } });
+$('resetGo').addEventListener('click', () => { const d = $('resetDlg'); if(d.open) d.close(); resetAll(); });
+function resetAll(){
+  // Clears puzzle progress only; a personal link stays remembered on this device.
+  DB = { v:1, p:{} }; save();
+  showHome();
+  toast('Progress cleared');
+}
 $('howBtn').addEventListener('click', () => { const d = $('howto'); if(d.showModal) d.showModal(); else d.setAttribute('open', ''); });
 let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(fitAll, 120); });
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
@@ -792,7 +815,7 @@ if(document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
 /* ---------- private preview tools ---------- */
 if(mode === 'preview'){
   const note = $('previewNote');
-  note.textContent = 'Private preview. Progress on this link is kept separately from the real one, and every puzzle is unlocked.';
+  note.textContent = 'Private preview. Progress here is kept separately from the real links, and every puzzle is unlocked. Ending shown: ' + (ending === 'cryptic' ? 'cryptic' : 'full announcement') + '.';
   note.hidden = false;
   const wrap = document.createElement('div'); wrap.className = 'pv';
   const menu = document.createElement('div'); menu.className = 'pv-menu'; menu.hidden = true;
@@ -812,6 +835,11 @@ if(mode === 'preview'){
     const left = pz.groups.map((g, gi) => gi).filter(gi => !st.solved.includes(gi));
     left.slice(0, -1).forEach(gi => { st.solved.push(gi); st.guesses.push([gi,gi,gi,gi]); st.order = st.order.filter(w => !pz.groups[gi].words.includes(w)); });
     st.sel = []; save(); renderRows(); renderGrid(); renderControls();
+  });
+  add('Switch ending to ' + (ending === 'cryptic' ? 'full announcement' : 'cryptic'), () => {
+    try { sessionStorage.setItem('cg.preview.ending', ending === 'cryptic' ? 'full' : 'cryptic'); } catch(e){}
+    const p = DB.p[extra.puzzle.id]; if(p){ if(p.encore >= 2) p.encore = 1; save(); }
+    location.reload();
   });
   add('Show the message card', () => showCard());
   add('Reset preview progress', () => { store.del(NS+'progress'); location.reload(); });
